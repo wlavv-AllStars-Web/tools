@@ -42,12 +42,14 @@
                 <div class="sideMenuText"> {{ __('menu.sales') }}</div>
             </a>
         </div>
-        <div class="text-center mobileMenuItem @if(request()->routeIs('erp.oms.*', 'admin.tools.oms.*')) active-link @endif">
-            <a class="nav-link uppercase" href="{{ route('erp.oms.simple') }}">
-                <div><i class="fa-solid fa-warehouse" style="font-size: 30px;"></i></div>
-                <div class="sideMenuText"> ERP </div>
-            </a>
-        </div>
+        @if ((int) Auth::id() !== 106)
+            <div class="text-center mobileMenuItem @if(request()->routeIs('erp.oms.*', 'admin.tools.oms.*')) active-link @endif">
+                <a class="nav-link uppercase" href="{{ route('erp.oms.simple') }}">
+                    <div><i class="fa-solid fa-warehouse" style="font-size: 30px;"></i></div>
+                    <div class="sideMenuText"> ERP </div>
+                </a>
+            </div>
+        @endif
         <div class="text-center mobileMenuItem @if(Route::is('documentsManager.index')) active-link @endif">
             <a class="nav-link uppercase" href="{{ route('documentsManager.index') }}">
                 <div><i class="fa-solid fa-folder" style="font-size: 30px;"></i></div>

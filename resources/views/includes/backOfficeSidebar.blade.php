@@ -10,7 +10,7 @@
         ['label' => 'Webmaster', 'icon' => 'code', 'route' => 'web.index', 'match' => 'web.index', 'users' => [43]],
     ];
     $tools = [
-        ['label' => 'ERP', 'icon' => 'warehouse', 'route' => 'erp.oms.simple', 'match' => 'erp.oms.*'],
+        ['label' => 'ERP', 'icon' => 'warehouse', 'route' => 'erp.oms.simple', 'match' => 'erp.oms.*', 'except_users' => [106]],
         ['label' => 'Ship stats', 'icon' => 'truck', 'route' => 'logistics.tools.shipping.index', 'match' => 'logistics.tools.shipping.*'],
         ['label' => 'Suppliers map', 'icon' => 'map', 'route' => 'purchase.tools.suppliers.map.index', 'match' => 'suppliersMap.*|purchase.tools.suppliers.map.*|backoffice.tools.suppliers.map.*'],
         ['label' => 'Documents', 'icon' => 'folder', 'route' => 'documentsManager.index', 'match' => 'documentsManager.index'],
@@ -34,8 +34,10 @@
         @endforeach
         <div class="nt-nav-divider" role="separator" aria-label="Ferramentas"></div>
         @foreach ($tools as $item)
-            @php($itemActive = collect(explode('|', $item['match']))->contains(fn ($match) => request()->routeIs($match)))
-            <div class="nt-nav-group {{ $itemActive ? 'is-active' : '' }}"><a class="nt-nav-toggle" href="{{ route($item['route']) }}" title="{{ $item['label'] }}">@include('includes.backOfficeIcon', ['icon' => $item['icon']])<span>{{ $item['label'] }}</span></a></div>
+            @if (!in_array((int) Auth::id(), $item['except_users'] ?? [], true))
+                @php($itemActive = collect(explode('|', $item['match']))->contains(fn ($match) => request()->routeIs($match)))
+                <div class="nt-nav-group {{ $itemActive ? 'is-active' : '' }}"><a class="nt-nav-toggle" href="{{ route($item['route']) }}" title="{{ $item['label'] }}">@include('includes.backOfficeIcon', ['icon' => $item['icon']])<span>{{ $item['label'] }}</span></a></div>
+            @endif
         @endforeach
     </nav>
 </aside>

@@ -1238,28 +1238,68 @@ class dashboard extends Model
 
         $rows = DB::connection('mysql2')
             ->table($prefix . 'product as p')
+            ->leftJoin($prefix . 'supplier as s', 's.id_supplier', '=', 'p.id_supplier')
+            ->leftJoin($prefix . 'manufacturer as m', 'm.id_manufacturer', '=', 'p.id_manufacturer')
             ->where(function ($query) {
-                $query->whereNull('p.id_supplier')
-                    ->orWhere('p.id_supplier', 0);
+                $query->where(function ($supplierQuery) {
+                    $supplierQuery->whereNull('p.id_supplier')
+                        ->orWhere('p.id_supplier', 0)
+                        ->orWhereNull('s.id_supplier');
+                })->orWhere(function ($manufacturerQuery) {
+                    $manufacturerQuery->whereNull('p.id_manufacturer')
+                        ->orWhere('p.id_manufacturer', 0)
+                        ->orWhereNull('m.id_manufacturer');
+                });
             })
-            ->select(['p.id_product', 'p.reference'])
+            ->select([
+                'p.id_product',
+                'p.reference',
+                DB::raw("CASE
+                    WHEN p.id_supplier IS NULL OR p.id_supplier = 0 THEN 'missing'
+                    WHEN s.id_supplier IS NULL THEN 'invalid'
+                    ELSE NULL
+                END as supplier_issue"),
+                DB::raw("CASE
+                    WHEN p.id_manufacturer IS NULL OR p.id_manufacturer = 0 THEN 'missing'
+                    WHEN m.id_manufacturer IS NULL THEN 'invalid'
+                    ELSE NULL
+                END as manufacturer_issue"),
+            ])
             ->orderBy('p.id_product', 'ASC')
             ->get();
 
         return self::dashboardPanel(
-            trans('dashboard.PRODUCTS WITHOUT DEFAULT SUPPLIER'),
+            trans('dashboard.PRODUCTS WITH SUPPLIER OR MANUFACTURER ISSUES'),
             'counter',
             'products_without_default_supplier',
-            ['id_product', 'reference'],
-            $rows->map(fn ($item) => [
-                'id_product' => $item->id_product,
-                'reference' => $item->reference,
-                'url' => PrestashopAdminLinkService::dashboardProductAdminUrl((int) $item->id_product, 'ASM'),
-            ]),
+            ['id_product', 'reference', 'issue'],
+            $rows->map(function ($item) {
+                $issues = [];
+
+                if ($item->supplier_issue === 'missing') {
+                    $issues[] = trans('dashboard.NO DEFAULT SUPPLIER');
+                } elseif ($item->supplier_issue === 'invalid') {
+                    $issues[] = trans('dashboard.SUPPLIER NOT FOUND');
+                }
+
+                if ($item->manufacturer_issue === 'missing') {
+                    $issues[] = trans('dashboard.NO DEFAULT MANUFACTURER');
+                } elseif ($item->manufacturer_issue === 'invalid') {
+                    $issues[] = trans('dashboard.MANUFACTURER NOT FOUND');
+                }
+
+                return [
+                    'id_product' => $item->id_product,
+                    'reference' => $item->reference,
+                    'issue' => implode(', ', $issues),
+                    'url' => PrestashopAdminLinkService::dashboardProductAdminUrl((int) $item->id_product, 'ASM'),
+                ];
+            }),
             [
                 'column_labels' => [
                     'id_product' => trans('dashboard.ID PRODUCT'),
                     'reference' => trans('dashboard.REFERENCE'),
+                    'issue' => trans('dashboard.ISSUE'),
                 ],
             ],
             PrestashopAdminLinkService::dashboardProductLink('id_product', 'ASM')

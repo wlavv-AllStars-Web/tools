@@ -357,7 +357,7 @@ class autoOrdersController extends Controller
         $reference = trim((string) $request->input('reference', ''));
         $idSupplier = (int) $request->input('id_supplier', 0);
 
-        if ($reference !== '' && $idSupplier > 0) {
+        if ($reference !== '') {
             $line = AutoOrdersPurchaseList::where('id_supplier', $idSupplier)
                 ->where('reference', $reference);
 

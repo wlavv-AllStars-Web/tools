@@ -21,6 +21,9 @@ return [
     'Quantity arrive < 0' => 'QUANTITY ARRIVE < 0',
     'END OF LIFE PRODUCTS' => 'END OF LIFE PRODUCTS',
     'WITHOUT HS CODE' => 'WITHOUT HS CODE',
+    'PRODUCTS WITHOUT DEFAULT SUPPLIER' => 'PRODUITS SANS FOURNISSEUR PAR DEFAUT',
+    'ID PRODUCT' => 'ID PRODUIT',
+    'REFERENCE' => 'REFERENCE',
     
     /** MODEL asm_email_alert **/
     'Products requested' => 'PRODUCTS REQUESTED',

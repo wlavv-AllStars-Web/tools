@@ -1231,6 +1231,40 @@ class dashboard extends Model
     {
         return self::productsNoImage($tab, $panel);
     }
+
+    public static function productsWithoutDefaultSupplier($tab, $panel)
+    {
+        $prefix = self::prefix();
+
+        $rows = DB::connection('mysql2')
+            ->table($prefix . 'product as p')
+            ->where(function ($query) {
+                $query->whereNull('p.id_supplier')
+                    ->orWhere('p.id_supplier', 0);
+            })
+            ->select(['p.id_product', 'p.reference'])
+            ->orderBy('p.id_product', 'ASC')
+            ->get();
+
+        return self::dashboardPanel(
+            trans('dashboard.PRODUCTS WITHOUT DEFAULT SUPPLIER'),
+            'counter',
+            'products_without_default_supplier',
+            ['id_product', 'reference'],
+            $rows->map(fn ($item) => [
+                'id_product' => $item->id_product,
+                'reference' => $item->reference,
+                'url' => PrestashopAdminLinkService::dashboardProductAdminUrl((int) $item->id_product, 'ASM'),
+            ]),
+            [
+                'column_labels' => [
+                    'id_product' => trans('dashboard.ID PRODUCT'),
+                    'reference' => trans('dashboard.REFERENCE'),
+                ],
+            ],
+            PrestashopAdminLinkService::dashboardProductLink('id_product', 'ASM')
+        );
+    }
     
     public static function productsPriceIssue($tab, $panel)
     {

@@ -79,7 +79,7 @@ class documentsManagerController extends Controller
     }
 
     private function getServices(){
-        return [ 
+        return array_map(static fn (string $service): string => str_replace('All Stars Distribution', 'AutoSport Distribution', $service), [
             '<option value="All Stars Web Solutions">All Stars Web Solutions</option>',
             '<option value="Euro Rider">Euro Rider</option>',
             '<option value="TranscarPremium">TranscarPremium</option>',
@@ -160,7 +160,7 @@ class documentsManagerController extends Controller
                     '<option value="All Stars Distribution.Estado.Mercadoria">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Mercadoria</option>',
                 '</optgroup>',
             '</optgroup>',
-        ];        
+        ]);
     }
     
     public function store(Request $request){ return documents_manager::saveData( $request->all() ); }

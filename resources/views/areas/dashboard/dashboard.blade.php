@@ -248,7 +248,7 @@
                 ['asm',$forcast_asm,$realized_asm,$reached_asm],
             ] as $shop)
                 <div class="card shop-card">
-                    <div class="logo-container"> <img src="/uploads/logos/{{$shop[0]}}-350x250.png?v=1"> </div>
+                    <div class="logo-container"> <img src="/uploads/logos/{{$shop[0]}}-350x250.png?v=2"> </div>
                     <div class="shop-content">
                         <div>
                             <div class="section-title">FORCAST</div>

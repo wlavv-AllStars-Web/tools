@@ -13,7 +13,7 @@
         <div class="d-flex align-items-center justify-content-between">
             <div class="text-muted" style="font-size: 0.95rem;">
                 Source: <code style="color: red;">ALL STARS MOTORSPORT</code> |
-                Target: <code style="color: dodgerblue;">ALL STARS DISTRIBUTION</code>
+                Target: <code style="color: dodgerblue;">AUTOSPORT DISTRIBUTION</code>
             </div>      
         </div>
         @if (session('status')) <div class="alert alert-success" style="margin-top: 10px"> {{ session('status') }} </div> @endif

@@ -45,7 +45,7 @@
                <tr>
                    <td colspan="8">
                        <div style="text-align: center;font-size: 20px; font-weight: bolder;padding: 20px 0 25px 0"> 
-                            ALL STARS DISTRIBUTION
+                            AUTOSPORT DISTRIBUTION
                        </div>               
                    </td>
                </tr>

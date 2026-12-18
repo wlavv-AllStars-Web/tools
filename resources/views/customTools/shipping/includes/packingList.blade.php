@@ -85,7 +85,7 @@
                                     <div class="input-group-prepend">
                                         <span class="input-group-text" style="width:120px;">Company</span>
                                     </div>
-                                    <input style="text-align: left;" class="form-control" name="receiver[company]" value="All Stars Distribution">
+                                    <input style="text-align: left;" class="form-control" name="receiver[company]" value="AS Distribution LDA">
                                 </div>
                     
                                 <div class="input-group input-group-sm mb-2">

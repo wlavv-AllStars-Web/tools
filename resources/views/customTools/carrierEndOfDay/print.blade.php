@@ -22,7 +22,7 @@
 <body>
     <button class="no-print" onclick="window.print()" style="margin-bottom:10px;">Print</button>
     <div class="header">
-        <img class="logo" src="{{ asset('uploads/logos/asd.png') }}" alt="All Stars Distribution">
+        <img class="logo" src="{{ asset('uploads/logos/asd.png') }}" alt="AutoSport Distribution">
         <div>
             <h1>Carrier end of day</h1>
             <div class="subtitle">{{ $document->carrier_name }} | {{ $document->document_date->format('Y-m-d') }}</div>

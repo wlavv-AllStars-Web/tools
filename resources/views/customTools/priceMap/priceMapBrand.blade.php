@@ -1,7 +1,7 @@
 <tr class="brand_price_map">
     <td colspan="8" style="background-color: red;color:white;border: 1px solid red;">ALL STARS MOTORSPORT</td>
     <td style="background-color: #999;border: 1px solid #999;"></td>
-    <td colspan="8" style="background-color: dodgerblue;color:white;border: 1px solid dodgerblue;">ALL STARS DISTRIBUTION</td>
+    <td colspan="8" style="background-color: dodgerblue;color:white;border: 1px solid dodgerblue;">AUTOSPORT DISTRIBUTION</td>
 </tr>
 <tr class="brand_price_map">
     <td>ACTIVE</td>

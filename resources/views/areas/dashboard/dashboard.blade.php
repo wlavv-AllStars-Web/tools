@@ -77,7 +77,6 @@
         }
         .awaiting { background: #8A2BE2; color:#fff; }
         .packing { background: #048DCD; color:#fff; }
-        .shipping_area { background: #E122BC; color:#fff; }
         .shipped { background: #00644A; color:#fff; }
         .warranty { background: #EBC5E0; color:#111; }
         .backorders { background: #F78E1F; color:#fff; }
@@ -195,7 +194,6 @@
             @foreach([
                 ['awaiting',$awaiting, 'AWAITING'],
                 ['packing',$packing],
-                ['shipping_area',$shipping_area, 'SHIPPING AREA'],
                 ['shipped',$shipped],
                 ['warranty',$warranty],
                 ['backorders',$backorders],

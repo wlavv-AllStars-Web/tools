@@ -25,8 +25,8 @@ class OrderNotePrintService
         $total = (float) $rows->sum(fn ($row) => $row['quantity'] * $row['unit_price']);
 
         $pdf = new \TCPDF('P', 'mm', 'A4', true, 'UTF-8', false);
-        $pdf->SetCreator('All Stars Group OMS');
-        $pdf->SetAuthor('All Stars Distribution');
+        $pdf->SetCreator('AutoSport Distribution OMS');
+        $pdf->SetAuthor('AS Distribution LDA');
         $pdf->SetTitle('PO ' . $orderNote->reference);
         $pdf->SetPrintHeader(false);
         $pdf->SetPrintFooter(false);
@@ -81,7 +81,7 @@ class OrderNotePrintService
     {
         $escape = fn ($value) => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
         $date = optional($orderNote->created_at)->format('Y-m-d') ?: now()->format('Y-m-d');
-        $email = 'purchase@all-stars-distribution.com';
+        $email = 'purchase@autosportdistribution.com';
         $incoterm = $supplierMap['incoterm'] ?? 'Ex Works';
         $logo = $escape(public_path('images/oms/logo_asd.png'));
         $body = '';
@@ -110,6 +110,6 @@ class OrderNotePrintService
         <table class="totals" border="1" cellpadding="3" cellspacing="0"><tr><td width="34%">TOTAL SKUs: ' . count($rows) . '</td><td width="34%">TOTAL QTITY: ' . $totalQuantity . '</td><td width="32%" align="right">TOTAL: ' . number_format($total, 2, '.', ' ') . ' ' . $escape($symbol) . '</td></tr></table>
         <table class="separator" border="1" cellpadding="2" cellspacing="0"><tr><td>&nbsp;</td></tr></table>
         <table border="1" cellpadding="4" cellspacing="0"><tr><td width="34%" align="center">SHIPPING METHOD</td><td width="66%" align="center">' . $escape($incoterm) . '</td></tr></table>
-        <table border="1" cellpadding="7" cellspacing="0"><tr><td class="footer">All Stars Distribution - Z.I Gandra 4930-311 Valenca - Portugal</td></tr></table>';
+        <table border="1" cellpadding="7" cellspacing="0"><tr><td class="footer">AS Distribution LDA - Z.I Gandra 4930-311 Valenca - Portugal</td></tr></table>';
     }
 }
